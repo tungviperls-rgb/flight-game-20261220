@@ -3,16 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ember Skies — Golden Hour Ring Run</title>
+<title>Red Mesa Canyon Run — flight game</title>
 <style>
-  html, body { margin: 0; padding: 0; height: 100%; background: #10131f; overflow: hidden; }
-  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-           background: radial-gradient(120% 120% at 50% 30%, #232946 0%, #10131f 70%); }
-  canvas { display: block; box-shadow: 0 24px 80px rgba(0,0,0,.55); border-radius: 6px; cursor: crosshair; }
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #7ec3ee;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #game { display: block; width: 100vw; height: 100vh; cursor: crosshair; }
+  #overlay {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(rgba(20,40,70,.18), rgba(60,25,10,.38)); color: #fff;
+    text-align: center; z-index: 5;
+  }
+  .card {
+    max-width: 640px; margin: 20px; padding: 30px 38px; border-radius: 20px;
+    background: rgba(10, 24, 40, .78); border: 1.5px solid rgba(143,208,255,.6);
+    box-shadow: 0 18px 60px rgba(0,0,0,.45);
+  }
+  .card h1 { margin: 0 0 4px; font-size: 44px; letter-spacing: .5px; }
+  .card h1 .red { color: #ff5a4d; }
+  .card p.sub { margin: 0 0 18px; color: #bfe3ff; font-size: 17px; }
+  .card table { margin: 0 auto 18px; border-collapse: collapse; font-size: 16px; text-align: left; }
+  .card td { padding: 4px 14px 4px 0; }
+  .card td.k { color: #ffc400; font-weight: 700; white-space: nowrap; }
+  .card .go { font-size: 19px; font-weight: 700; color: #35e065; }
 </style>
 </head>
 <body>
-<div id="stage"><canvas id="game" width="1280" height="720"></canvas></div>
-<script type="module" src="src/main.js"></script>
+<canvas id="game"></canvas>
+<div id="overlay">
+  <div class="card">
+    <h1><span class="red">Red Mesa</span> Canyon Run</h1>
+    <p class="sub">Thread 10 gold gates down a sun-baked desert canyon, then grease the
+      landing at the plateau airstrip. Midday thermals, turquoise river, red rock everywhere.</p>
+    <table>
+      <tr><td class="k">↑ ↓ ← → / A D</td><td>pitch &amp; bank (or steer with the mouse)</td></tr>
+      <tr><td class="k">W / S</td><td>throttle up / down</td></tr>
+      <tr><td class="k">C</td><td>chase ⇄ cockpit camera</td></tr>
+      <tr><td class="k">R</td><td>reset to the canyon mouth</td></tr>
+    </table>
+    <p class="go">Click or press Enter to fly</p>
+  </div>
+</div>
+<script src="src/world.js"></script>
+<script src="src/game.js"></script>
 </body>
 </html>
